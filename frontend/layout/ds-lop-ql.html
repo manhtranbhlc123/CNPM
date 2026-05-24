@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách lớp quản lý</title>
+    <link rel="stylesheet" href="../css/kqht.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="../images/tlu-logo.svg" alt="Thang Long University Logo" class="logo">
+            </div>
+            <h1>TRƯỜNG ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <p></p>
+                    </div>
+                    <ul>
+                        <li><a href="infor-cvht.html"><i class="fa-solid fa-user"></i> Hồ sơ của tôi</a></li>
+                    </ul>
+                    <div class="dropdown-footer">
+                        <button class="logout-button">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <p class="user-name"></p>
+                <p class="user-id"></p>
+                <p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house-user"></i> TRANG CÁ NHÂN</a>
+                        <ul class="submenu">
+                            <li><a href="infor-cvht.html">Thông tin cá nhân</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-chalkboard-teacher"></i> QUẢN LÝ GIẢNG DẠY</a>
+                         <ul class="submenu">
+                            <li class="active"><a href="ds-lop-ql.html">Danh sách lớp quản lý</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-message"></i> HỎI ĐÁP NHANH</a>
+                        <ul class="submenu">
+                            <li><a href="chat-cvht.html">Chat trực tiếp</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h2 class="page-title"><i class="fa-solid fa-chevron-left"></i> DANH SÁCH LỚP QUẢN LÝ</h2>
+
+            <div class="filters-container kqht-filters">
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label for="class-filter">Lớp</label>
+                        <select id="class-filter" name="class-filter">
+                            <option value="all" selected>Tất cả</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="class-hint" class="card" style="padding: 1rem;">Vui lòng chọn lớp để xem danh sách sinh viên.</div>
+
+            <div id="student-table" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã sinh viên</th>
+                            <th>Họ và tên</th>
+                            <th>Lớp</th>
+                            <th>Tình trạng học tập</th>
+                            <th>Cảnh cáo</th>
+                            <th>Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!protectPage('advisor')) {
+                return;
+            }
+
+            const classFilter = document.getElementById('class-filter');
+            const hintEl = document.getElementById('class-hint');
+            const tableContainer = document.getElementById('student-table');
+            const tableBody = document.getElementById('student-table-body');
+
+            let classesCache = [];
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replaceAll('&', '&amp;')
+                    .replaceAll('<', '&lt;')
+                    .replaceAll('>', '&gt;')
+                    .replaceAll('"', '&quot;')
+                    .replaceAll("'", '&#039;');
+            }
+
+            function studentStatusLabel(value) {
+                const v = value == null ? '' : String(value).trim();
+                if (!v) return '';
+                if (v === '1') return 'Bình thường';
+                if (v === '2') return 'Bảo lưu';
+                if (v === '3') return 'Bỏ học';
+                return v;
+            }
+
+            function renderStudents(selectedClassId, selectedClassCode, students) {
+                if (!tableBody || !tableContainer || !hintEl) return;
+
+                if (!selectedClassId || selectedClassId === 'all') {
+                    tableContainer.style.display = 'none';
+                    hintEl.style.display = 'block';
+                    tableBody.innerHTML = '';
+                    return;
+                }
+
+                hintEl.style.display = 'none';
+                tableContainer.style.display = 'block';
+
+                if (!Array.isArray(students) || students.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr class="semester-group-header">
+                            <td colspan="7"><span>Lớp: <strong>${escapeHtml(selectedClassCode || '')}</strong></span></td>
+                        </tr>
+                        <tr><td colspan="7">Không có sinh viên trong lớp này.</td></tr>
+                    `;
+                    return;
+                }
+
+                const rows = [];
+                rows.push(`
+                    <tr class="semester-group-header">
+                        <td colspan="7"><span>Lớp: <strong>${escapeHtml(selectedClassCode || '')}</strong></span></td>
+                    </tr>
+                `);
+
+                students.forEach((s, idx) => {
+                    const statusText = s && s.student_status ? studentStatusLabel(s.student_status) : '';
+                    const warnText = '';
+                    const studentCode = (s && s.email_school ? s.email_school : (s && s.email ? s.email : ''));
+                    const resolvedStudentId = studentCode ? String(studentCode).split('@')[0] : (s && s.id ? s.id : '');
+                    const studentUuid = (s && s.id ? String(s.id) : '').trim();
+
+                    const statusStyle = String(s && s.student_status ? s.student_status : '').trim() === '3' ? ' style="color: red;"' : '';
+                    const warnStyle = '';
+                    rows.push(`
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td>${escapeHtml(resolvedStudentId)}</td>
+                            <td>${escapeHtml(s && s.full_name ? s.full_name : '')}</td>
+                            <td>${escapeHtml(s && s.class_name ? s.class_name : '')}</td>
+                            <td${statusStyle}>${escapeHtml(statusText)}</td>
+                            <td${warnStyle}>${escapeHtml(warnText)}</td>
+                            <td><a href="chi-tiet-sv.html?studentId=${encodeURIComponent(studentUuid)}"><i class="fa-solid fa-eye"></i></a></td>
+                        </tr>
+                    `);
+                });
+
+                tableBody.innerHTML = rows.join('');
+            }
+
+            async function loadClasses() {
+                if (!classFilter) return;
+
+                try {
+                    const { response, data } = await apiRequest('/api/advisor/managed-classes', { method: 'GET' });
+                    if (!response || !response.ok || !data || !data.success) return;
+
+                    const classes = data && data.data && Array.isArray(data.data.classes) ? data.data.classes : [];
+                    classesCache = classes;
+
+                    classFilter.querySelectorAll('option:not([value="all"])').forEach(o => o.remove());
+
+                    classes.forEach((c) => {
+                        const opt = document.createElement('option');
+                        opt.value = c.class_name;
+                        opt.textContent = c.class_name;
+                        classFilter.appendChild(opt);
+                    });
+                } catch (e) {
+                    // ignore
+                }
+            }
+
+            async function loadStudentsByClassId(className) {
+                if (!className || className === 'all') {
+                    renderStudents('all', '', []);
+                    return;
+                }
+
+                const cls = classesCache.find(c => c && c.class_name === className);
+                const classCode = cls && cls.class_name ? cls.class_name : className;
+
+                hintEl.style.display = 'none';
+                tableContainer.style.display = 'block';
+                tableBody.innerHTML = `
+                    <tr class="semester-group-header">
+                        <td colspan="7"><span>Lớp: <strong>${escapeHtml(classCode)}</strong></span></td>
+                    </tr>
+                    <tr><td colspan="7">Đang tải danh sách sinh viên...</td></tr>
+                `;
+
+                try {
+                    const { response, data } = await apiRequest(`/api/advisor/students?className=${encodeURIComponent(className)}`, { method: 'GET' });
+                    if (!response || !response.ok || !data || !data.success) {
+                        renderStudents(className, classCode, []);
+                        return;
+                    }
+
+                    const payload = data && data.data ? data.data : null;
+                    const students = payload && Array.isArray(payload.students) ? payload.students : [];
+                    renderStudents(className, classCode, students);
+                } catch (e) {
+                    renderStudents(className, classCode, []);
+                }
+            }
+
+            if (classFilter) {
+                classFilter.addEventListener('change', function() {
+                    loadStudentsByClassId(this.value);
+                });
+                loadClasses().then(() => {
+                    loadStudentsByClassId(classFilter.value);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

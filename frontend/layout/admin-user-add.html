@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm người dùng mới</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container"><img src="../images/tlu-logo.svg" alt="Logo" class="logo"></div>
+            <h1>ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header"><p></p></div>
+                    <div class="dropdown-footer"><button class="logout-button">Đăng xuất</button></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder"><i class="fa-solid fa-user-shield"></i></div>
+                <p class="user-name"></p><p class="user-id"></p><p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> BẢNG ĐIỀU KHIỂN</a></li>
+                    <li><a href="#"><i class="fa-solid fa-users-gear"></i> QUẢN LÝ NGƯỜI DÙNG</a>
+                        <ul class="submenu">
+                            <li><a href="admin-user-list.html">Xem danh sách</a></li>
+                            <li class="active"><a href="admin-user-add.html">Thêm người dùng</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-book-open"></i> QUẢN LÝ MÔN HỌC</a>
+                         <ul class="submenu">
+                            <li><a href="admin-course-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-course-add.html">Thêm môn học</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="admin-grade.html"><i class="fa-solid fa-graduation-cap"></i> QUẢN LÝ ĐIỂM</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <h2 class="page-title"><i class="fa-solid fa-chevron-left"></i>THÊM NGƯỜI DÙNG MỚI</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <div class="info-item" style="max-width: 400px;">
+                    <label for="user-role-selector">Vai trò *</label>
+                    <select id="user-role-selector" required>
+                        <option value="">-- Vui lòng chọn một vai trò --</option>
+                        <option value="sv">Sinh viên</option>
+                        <option value="gv">Giảng viên (CVHT)</option>
+                    </select>
+                </div>
+            </div>
+
+            <form id="form-sinh-vien" style="display: none;" autocomplete="off">
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="sv-id">Mã sinh viên *</label><input type="text" id="sv-id" required></div>
+                        <div class="info-item"><label for="sv-ten">Họ tên *</label><input type="text" id="sv-ten" required></div>
+                        <div class="info-item">
+                            <label for="sv-gioitinh">Giới tính</label>
+                            <select id="sv-gioitinh" name="gioitinh">
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                        <div class="info-item"><label for="sv-cccd">CMND/CCCD</label><input type="text" id="sv-cccd"></div>
+                        <div class="info-item">
+                            <label for="sv-class-id">Lớp sinh viên *</label>
+                            <select id="sv-class-id" required>
+                                <option value="">-- Chọn lớp --</option>
+                            </select>
+                            <button type="button" class="btn-inline" data-open-class-modal="sv-class-id">+ Thêm lớp</button>
+                        </div>
+                        <div class="info-item">
+                            <label for="sv-tinhtrang">Tình trạng sinh viên</label>
+                            <select id="sv-tinhtrang">
+                                <option value="1" selected>Bình thường</option>
+                                <option value="2">Bảo lưu</option>
+                                <option value="3">Bỏ học</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="sv-dantoc">Dân tộc</label><input type="text" id="sv-dantoc"></div>
+                        <div class="info-item"><label for="sv-tongiao">Tôn giáo</label><input type="text" id="sv-tongiao"></div>
+                        <div class="info-item"><label for="sv-quocgia">Quốc gia</label><input type="text" id="sv-quocgia"></div>
+                        <div class="info-item"><label for="sv-tinhthanh">Tỉnh thành</label><input type="text" id="sv-tinhthanh"></div>
+                        <div class="info-item"><label for="sv-quanhuyen">Quận huyện</label><input type="text" id="sv-quanhuyen"></div>
+                        <div class="info-item"><label for="sv-didong">Di động</label><input type="text" id="sv-didong"></div>
+                        <div class="info-item"><label for="sv-dienthoai">Điện thoại</label><input type="text" id="sv-dienthoai"></div>
+                        <div class="info-item"><label for="sv-email">Email cá nhân *</label><input type="email" id="sv-email" required></div>
+                        <div class="info-item"><label for="sv-password">Mật khẩu *</label><input type="password" id="sv-password" required></div>
+
+                    </div>
+                </div>
+
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="sv-khoahoc">Khóa học</label><input type="text" id="sv-khoahoc" readonly autocomplete="off"></div>
+                        <div class="info-item"><label for="sv-chucvu">Chức vụ</label><input type="text" id="sv-chucvu" autocomplete="off"></div>
+                        <div class="info-item"><label for="sv-doituong">Đối tượng</label><input type="text" id="sv-doituong" autocomplete="off"></div>
+                        <div class="info-item"><label for="sv-ngayvaodoan">Ngày vào Đoàn</label><input type="date" id="sv-ngayvaodoan" autocomplete="off"></div>
+                    </div>
+                </div>
+
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="sv-hoten">Họ tên người liên hệ</label><input type="text" id="sv-hoten" autocomplete="off"></div>
+                        <div class="info-item"><label for="sv-dtnlh">Điện thoại người liên hệ</label><input type="text" id="sv-dtnlh" autocomplete="off"></div>
+                    </div>
+                </div>
+
+
+                <button type="submit" class="add-new-btn">
+                    <i class="fa-solid fa-plus"></i> Tạo mới Sinh viên
+                </button>
+                <button type="button" class="add-new-btn">
+                    Hủy
+                </button>
+            </form>
+
+            <form id="form-giang-vien" style="display: none;">
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="gv-id">Mã giảng viên *</label><input type="text" id="gv-id" required></div>
+                        <div class="info-item"><label for="gv-ten">Họ tên *</label><input type="text" id="gv-ten" required></div>
+                        <div class="info-item">
+                            <label for="gv-gioitinh">Giới tính</label>
+                            <select id="gv-gioitinh" name="gioitinh">
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                            </select>
+                        </div>
+                        <div class="info-item"><label for="gv-ngaysinh">Ngày sinh</label><input type="date" id="gv-ngaysinh"></div>
+                        <div class="info-item"><label for="gv-cccd">CMND/CCCD</label><input type="text" id="gv-cccd"></div>
+                        <div class="info-item"><label for="gv-trinhdo">Trình độ</label><input type="text" id="gv-trinhdo"></div>
+                        <div class="info-item">
+                            <label for="gv-managed-class-ids">Lớp quản lý</label>
+                            <select id="gv-managed-class-id">
+                                <option value="">-- Chọn lớp --</option>
+                            </select>
+                            <button type="button" class="btn-inline" data-open-class-modal="gv-managed-class-id">+ Thêm lớp</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="gv-dantoc">Dân tộc</label><input type="text" id="gv-dantoc"></div>
+                        <div class="info-item"><label for="gv-tongiao">Tôn giáo</label><input type="text" id="gv-tongiao"></div>
+                        <div class="info-item"><label for="gv-dienthoai">Di động</label><input type="text" id="gv-dienthoai"></div>
+                        <div class="info-item"><label for="gv-email">Email cơ quan *</label><input type="email" id="gv-email" required></div>
+                        <div class="info-item"><label for="gv-diachi">Địa chỉ</label><input type="text" id="gv-diachi"></div>
+                        <div class="info-item"><label for="gv-password">Mật khẩu *</label><input type="password" id="gv-password" required></div>
+                    </div>
+                </div>
+
+                <div class="card form-container" style="margin-bottom: 1.5rem;">
+                    <div class="info-grid">
+                        <div class="info-item"><label for="gv-khoa">Khoa/Bộ môn *</label><input type="text" id="gv-khoa"></div>
+                        <div class="info-item"><label for="gv-chucvu">Chức vụ</label><input type="text" id="gv-chucvu"></div>
+                        <div class="info-item"><label for="gv-ngayvaotruong">Ngày vào trường</label><input type="date" id="gv-ngayvaotruong"></div>
+                        <div class="info-item"><label for="gv-loaihopdong">Loại hợp đồng</label><input type="text" id="gv-loaihopdong"></div>
+                    </div>
+                </div>
+                <button type="submit" class="add-new-btn">
+                    <i class="fa-solid fa-plus" ></i> Tạo mới Giảng viên
+                </button>
+                <button type="button" class="add-new-btn">
+                    Hủy
+                </button>
+            </form>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/admin-user-add.js"></script>
+
+    <div id="class-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title">Thêm lớp mới</div>
+                <button type="button" class="modal-close" data-close-class-modal>×</button>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label for="modal-class-name">Tên lớp *</label>
+                    <input type="text" id="modal-class-name" placeholder="Ví dụ: K37-CNTT" />
+                </div>
+                <div class="info-item">
+                    <label for="modal-major">Ngành</label>
+                    <input type="text" id="modal-major" placeholder="Ví dụ: Công nghệ thông tin" />
+                </div>
+                <div class="info-item">
+                    <label for="modal-cohort">Khóa</label>
+                    <input type="number" id="modal-cohort" placeholder="Ví dụ: 37" />
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="add-new-btn btn-secondary" data-close-class-modal>Hủy</button>
+                <button type="button" class="add-new-btn" id="modal-create-class">Tạo lớp</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

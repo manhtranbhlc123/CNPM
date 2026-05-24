@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh sửa Sinh viên</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container"><img src="../images/tlu-logo.svg" alt="Logo" class="logo"></div>
+            <h1>ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header"><p></p></div>
+                    <div class="dropdown-footer"><button class="logout-button">Đăng xuất</button></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder"><i class="fa-solid fa-user-shield"></i></div>
+                <p class="user-name"></p><p class="user-id"></p><p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> BẢNG ĐIỀU KHIỂN</a></li>
+                    <li><a href="#"><i class="fa-solid fa-users-gear"></i> QUẢN LÝ NGƯỜI DÙNG</a>
+                        <ul class="submenu">
+                            <li class="active"><a href="admin-user-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-user-add.html">Thêm người dùng</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-book-open"></i> QUẢN LÝ MÔN HỌC</a>
+                         <ul class="submenu">
+                            <li><a href="admin-course-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-course-add.html">Thêm môn học</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="admin-grade.html"><i class="fa-solid fa-graduation-cap"></i> QUẢN LÝ ĐIỂM</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <h2 class="page-title"><i class="fa-solid fa-chevron-left"></i> CHỈNH SỬA THÔNG TIN SINH VIÊN</h2>
+            
+            <form autocomplete="off">
+                <div class="content-grid">
+                    <div class="card profile-summary-card">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <h3 id="edit-summary-name"></h3>
+                        <p id="edit-summary-code" style="color: var(--label-color); font-size: 0.9rem; margin-top: 5px;"></p>
+                    </div>
+
+                    <div class="card">
+                        <h4>Thông tin sinh viên</h4>
+                        <div class="info-grid">
+                            <div class="info-item"><label>Mã sinh viên *</label><input type="text" id="edit-code" autocomplete="off"></div>
+                            <div class="info-item"><label>Họ tên *</label><input type="text" id="edit-full-name" required autocomplete="off"></div>
+                            <div class="info-item">
+                                <label for="sv-gioitinh">Giới tính</label>
+                                <select id="edit-gender" name="gioitinh">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                </select>
+                            </div>
+                            <div class="info-item"><label>CMND/CCCD</label><input type="text" id="edit-id-number" autocomplete="off"></div>
+                            <div class="info-item">
+                                <label for="edit-class-id">Lớp sinh viên *</label>
+                                <select id="edit-class-id" required>
+                                    <option value="">-- Chọn lớp --</option>
+                                </select>
+                                <button type="button" class="btn-inline" data-open-class-modal="edit-class-id">+ Thêm lớp</button>
+                            </div>
+                            <div class="info-item">
+                                <label for="edit-student-status">Tình trạng sinh viên</label>
+                                <select id="edit-student-status">
+                                    <option value="1">Bình thường</option>
+                                    <option value="2">Bảo lưu</option>
+                                    <option value="3">Bỏ học</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Thông tin liên lạc</h4>
+                        <div class="info-grid">
+                            <div class="info-item"><label>Dân tộc</label><input type="text"></div>
+                            <div class="info-item"><label>Tôn giáo</label><input type="text"></div>
+                            <div class="info-item"><label>Quốc gia</label><input type="text"></div>
+                            <div class="info-item"><label>Tỉnh thành</label><input type="text" id="edit-address"></div>
+                            <div class="info-item"><label>Quận huyện</label><input type="text"></div>
+                            <div class="info-item"><label>Di động</label><input type="text" id="edit-mobile-phone" autocomplete="off"></div>
+                            <div class="info-item"><label>Điện thoại</label><input type="text" id="edit-home-phone" autocomplete="off"></div>
+                            <div class="info-item"><label>Email cá nhân *</label><input type="email" id="edit-email" required autocomplete="off"></div>
+                            <input type="hidden" id="edit-email-school">
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Thông tin khóa học</h4>
+                        <div class="info-grid">
+                            <div class="info-item"><label>Khóa học</label><input type="text" id="edit-year" readonly autocomplete="off"></div>
+                            <div class="info-item"><label>Chức vụ</label><input type="text" id="edit-position" autocomplete="off"></div>
+                            <div class="info-item"><label>Đối tượng</label><input type="text" id="edit-education-type" autocomplete="off"></div>
+                            <div class="info-item"><label>Ngày vào Đoàn</label><input type="date" id="edit-join-date" autocomplete="off"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>Thông tin người liên hệ</h4>
+                        <div class="info-grid">
+                            <div class="info-item"><label>Họ tên người liên hệ</label><input type="text" autocomplete="off"></div>
+                            <div class="info-item"><label>Điện thoại người liên hệ</label><input type="text" autocomplete="off"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="add-new-btn" style="margin-top: 1.5rem; background-color: #007bff;">
+                    <i class="fa-solid fa-save"></i> Lưu thay đổi
+                </button>
+                <button type="button" id="edit-cancel" class="add-new-btn" style="margin-top: 1.5rem; background-color: #007bff;">
+                    <i class="fa-solid fa-save"></i> Hủy bỏ
+                </button>
+            </form>
+        </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/admin-user-edit.js"></script>
+
+    <div id="class-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <div class="modal-header">
+                <div class="modal-title">Thêm lớp mới</div>
+                <button type="button" class="modal-close" data-close-class-modal>×</button>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label for="modal-class-name">Tên lớp *</label>
+                    <input type="text" id="modal-class-name" placeholder="Ví dụ: K37-CNTT" />
+                </div>
+                <div class="info-item">
+                    <label for="modal-major">Ngành</label>
+                    <input type="text" id="modal-major" placeholder="Ví dụ: Công nghệ thông tin" />
+                </div>
+                <div class="info-item">
+                    <label for="modal-cohort">Khóa</label>
+                    <input type="number" id="modal-cohort" placeholder="Ví dụ: 37" />
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="add-new-btn btn-secondary" data-close-class-modal>Hủy</button>
+                <button type="button" class="add-new-btn" id="modal-create-class">Tạo lớp</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

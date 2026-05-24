@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết kết quả học tập sinh viên</title>
+    <link rel="stylesheet" href="../css/kqht.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="../images/tlu-logo.svg" alt="Thang Long University Logo" class="logo">
+            </div>
+            <h1>TRƯỜNG ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <p></p>
+                    </div>
+                    <ul>
+                        <li><a href="infor-cvht.html"><i class="fa-solid fa-user"></i> Hồ sơ của tôi</a></li>
+                    </ul>
+                    <div class="dropdown-footer">
+                        <button class="logout-button">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <p class="user-name"></p>
+                <p class="user-id"></p>
+                <p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house-user"></i> TRANG CÁ NHÂN</a>
+                        <ul class="submenu">
+                            <li><a href="infor-cvht.html">Thông tin cá nhân</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-chalkboard-teacher"></i> QUẢN LÝ GIẢNG DẠY</a>
+                         <ul class="submenu">
+                            <li class="active"><a href="ds-lop-ql.html">Danh sách lớp quản lý</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-message"></i> HỎI ĐÁP NHANH</a>
+                        <ul class="submenu">
+                            <li><a href="chat-cvht.html">Chat trực tiếp</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h2 class="page-title"><i id="back-to-managed-classes" class="fa-solid fa-chevron-left"></i> CHI TIẾT KẾT QUẢ HỌC TẬP</h2>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4>Thông tin sinh viên</h4>
+                <div class="info-grid">
+                    <div class="info-item"><label>Mã sinh viên</label><span id="sv-code"></span></div>
+                    <div class="info-item"><label>Họ và tên</label><span id="sv-full-name"></span></div>
+                    <div class="info-item"><label>Lớp</label><span id="sv-class"></span></div>
+                    <div class="info-item"><label>Tình trạng</label><span id="sv-status"></span></div>
+                </div>
+            </div>
+
+            <div class="gpa-summary-container">
+                <div class="gpa-item">
+                    <span class="gpa-value" id="gpa4">-</span>
+                    <span class="gpa-label">Điểm TB tích lũy (Hệ 4)</span>
+                </div>
+                <div class="gpa-item">
+                    <span class="gpa-value" id="gpa10">-</span>
+                    <span class="gpa-label">Điểm TB tích lũy (Hệ 10)</span>
+                </div>
+                <div class="gpa-item">
+                    <span class="gpa-value" id="credits">-</span>
+                    <span class="gpa-label">Số tín chỉ đã tích lũy</span>
+                </div>
+                <div class="gpa-item">
+                    <span class="gpa-value" id="rank">-</span>
+                    <span class="gpa-label">Xếp loại học lực</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã học phần</th>
+                            <th>Tên học phần</th>
+                            <th>Số TC</th>
+                            <th>Điểm tổng kết (Hệ 10)</th>
+                            <th>Điểm (Hệ 4)</th>
+                            <th>Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="grades-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const backBtn = document.getElementById('back-to-managed-classes');
+            if (backBtn) {
+                backBtn.style.cursor = 'pointer';
+                backBtn.addEventListener('click', function() {
+                    window.location.href = 'ds-lop-ql.html';
+                });
+            }
+
+            if (!protectPage('advisor')) {
+                return;
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const studentId = (params.get('studentId') || params.get('id') || params.get('student_id') || params.get('maSV') || params.get('mssv') || '').trim();
+
+            const elCode = document.getElementById('sv-code');
+            const elName = document.getElementById('sv-full-name');
+            const elClass = document.getElementById('sv-class');
+            const elStatus = document.getElementById('sv-status');
+            const elGpa4 = document.getElementById('gpa4');
+            const elGpa10 = document.getElementById('gpa10');
+            const elCredits = document.getElementById('credits');
+            const elRank = document.getElementById('rank');
+            const gradesBody = document.getElementById('grades-body');
+
+            if (!studentId) {
+                if (elCode) elCode.textContent = '-';
+                if (elName) elName.textContent = '-';
+                if (elClass) elClass.textContent = '-';
+                if (elStatus) elStatus.textContent = '-';
+                if (elGpa4) elGpa4.textContent = '-';
+                if (elGpa10) elGpa10.textContent = '-';
+                if (elCredits) elCredits.textContent = '-';
+                if (elRank) elRank.textContent = '-';
+                if (gradesBody) {
+                    gradesBody.innerHTML = '<tr><td colspan="7">Thiếu tham số studentId trên URL.</td></tr>';
+                }
+                return;
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replaceAll('&', '&amp;')
+                    .replaceAll('<', '&lt;')
+                    .replaceAll('>', '&gt;')
+                    .replaceAll('"', '&quot;')
+                    .replaceAll("'", '&#039;');
+            }
+
+            function toStudentCode(user) {
+                const emailSchool = user && user.email_school ? user.email_school : '';
+                const email = user && user.email ? user.email : '';
+                const raw = emailSchool || email;
+                return raw ? raw.split('@')[0] : '';
+            }
+
+            function studentStatusLabel(value) {
+                const v = value == null ? '' : String(value).trim();
+                if (!v) return '-';
+                if (v === '1') return 'Bình thường';
+                if (v === '2') return 'Bảo lưu';
+                if (v === '3') return 'Bỏ học';
+                return v;
+            }
+
+            function calcGpa4(avg10) {
+                if (!Number.isFinite(avg10)) return null;
+                const clamped = Math.min(10, Math.max(0, avg10));
+                return (clamped / 10) * 4;
+            }
+
+            function rankByGpa4(gpa4) {
+                if (!Number.isFinite(gpa4)) return '-';
+                if (gpa4 >= 3.6) return 'Xuất sắc';
+                if (gpa4 >= 3.2) return 'Giỏi';
+                if (gpa4 >= 2.5) return 'Khá';
+                if (gpa4 >= 2.0) return 'Trung bình';
+                return 'Yếu';
+            }
+
+            function resetStudentUi() {
+                if (elCode) elCode.textContent = '-';
+                if (elName) elName.textContent = '-';
+                if (elClass) elClass.textContent = '-';
+                if (elStatus) elStatus.textContent = '-';
+                if (elGpa4) elGpa4.textContent = '-';
+                if (elGpa10) elGpa10.textContent = '-';
+                if (elCredits) elCredits.textContent = '-';
+                if (elRank) elRank.textContent = '-';
+            }
+
+            async function loadResult() {
+                if (gradesBody) {
+                    gradesBody.innerHTML = '<tr><td colspan="7">Đang tải dữ liệu...</td></tr>';
+                }
+
+                resetStudentUi();
+
+                try {
+                    const { response, data } = await apiRequest(`/api/advisor/students/${encodeURIComponent(studentId)}/result`, { method: 'GET' });
+                    if (!response || !response.ok || !data || !data.success) {
+                        resetStudentUi();
+                        if (gradesBody) gradesBody.innerHTML = '<tr><td colspan="7">Không tải được dữ liệu.</td></tr>';
+                        return;
+                    }
+
+                    const payload = data.data || {};
+                    const student = payload.student || {};
+                    const grades = Array.isArray(payload.grades) ? payload.grades : [];
+                    const summary = payload.summary || {};
+                    const avg10 = typeof summary.avg10 !== 'undefined' ? Number(summary.avg10) : null;
+                    const summaryGpa4 = typeof summary.gpa4 !== 'undefined' ? Number(summary.gpa4) : null;
+                    const summaryCredits = typeof summary.credits !== 'undefined' ? Number(summary.credits) : null;
+                    const summaryRank = summary && summary.rank ? String(summary.rank) : null;
+
+                    const code = toStudentCode(student);
+                    if (elCode) elCode.textContent = code || '-';
+                    if (elName) elName.textContent = (student.full_name || '-');
+                    if (elClass) elClass.textContent = (student.class_name || '-');
+                    if (elStatus) elStatus.textContent = studentStatusLabel(student.student_status);
+
+                    const avg10Rounded = Number.isFinite(avg10) ? Math.round(avg10 * 100) / 100 : null;
+                    if (elGpa10) elGpa10.textContent = avg10Rounded === null ? '-' : String(avg10Rounded.toFixed(2));
+
+                    if (Number.isFinite(summaryGpa4)) {
+                        if (elGpa4) elGpa4.textContent = String(summaryGpa4.toFixed(2));
+                        if (elRank) elRank.textContent = summaryRank || rankByGpa4(summaryGpa4);
+                    } else {
+                        const gpa4Fallback = avg10Rounded === null ? null : calcGpa4(avg10Rounded);
+                        if (elGpa4) elGpa4.textContent = gpa4Fallback === null ? '-' : String(gpa4Fallback.toFixed(2));
+                        if (elRank) elRank.textContent = rankByGpa4(gpa4Fallback);
+                    }
+
+                    if (Number.isFinite(summaryCredits)) {
+                        if (elCredits) elCredits.textContent = summaryCredits ? String(summaryCredits) : '-';
+                    } else {
+                        const totalCredits = grades.reduce((sum, g) => {
+                            const c = g && g.course && typeof g.course.credits !== 'undefined' ? Number(g.course.credits) : 0;
+                            return sum + (Number.isFinite(c) ? c : 0);
+                        }, 0);
+                        if (elCredits) elCredits.textContent = totalCredits ? String(totalCredits) : '-';
+                    }
+
+                    if (!gradesBody) return;
+
+                    if (grades.length === 0) {
+                        gradesBody.innerHTML = '<tr><td colspan="7">Chưa có điểm.</td></tr>';
+                        return;
+                    }
+
+                    const rows = grades.map((g, idx) => {
+                        const course = g.course || {};
+                        const codeHp = course.course_code || '';
+                        const nameHp = course.course_name || '';
+                        const credits = course.credits || '';
+                        const grade10Num = (g.grade === null || typeof g.grade === 'undefined') ? null : Number(g.grade);
+                        const grade10 = grade10Num === null || !Number.isFinite(grade10Num) ? '' : String(grade10Num);
+                        const grade4Num = grade10Num === null || !Number.isFinite(grade10Num) ? null : calcGpa4(grade10Num);
+                        const grade4 = grade4Num === null ? '' : String(grade4Num.toFixed(2));
+                        const passByScore = grade10Num !== null && Number.isFinite(grade10Num) ? grade10Num >= 5.0 : false;
+                        const statusText = passByScore ? 'Đạt' : 'Học lại';
+                        const statusClass = passByScore ? 'status-pass' : 'status-fail';
+                        return `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td>${escapeHtml(codeHp)}</td>
+                                <td>${escapeHtml(nameHp)}</td>
+                                <td>${escapeHtml(credits)}</td>
+                                <td>${escapeHtml(grade10)}</td>
+                                <td>${escapeHtml(grade4)}</td>
+                                <td class="${statusClass}">${escapeHtml(statusText)}</td>
+                            </tr>
+                        `;
+                    });
+
+                    gradesBody.innerHTML = rows.join('');
+                } catch (e) {
+                    resetStudentUi();
+                    if (gradesBody) gradesBody.innerHTML = '<tr><td colspan="7">Không tải được dữ liệu.</td></tr>';
+                }
+            }
+
+            loadResult();
+        });
+    </script>
+</body>
+</html>

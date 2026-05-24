@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý môn học</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container"><img src="../images/tlu-logo.svg" alt="Logo" class="logo"></div>
+            <h1>ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header"><p></p></div>
+                    <div class="dropdown-footer"><button class="logout-button">Đăng xuất</button></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder"><i class="fa-solid fa-user-shield"></i></div>
+                <p class="user-name"></p><p class="user-id"></p><p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> BẢNG ĐIỀU KHIỂN</a></li>
+                    <li><a href="#"><i class="fa-solid fa-users-gear"></i> QUẢN LÝ NGƯỜI DÙNG</a>
+                        <ul class="submenu">
+                            <li><a href="admin-user-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-user-add.html">Thêm người dùng</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="admin-course-list.html"><i class="fa-solid fa-book-open"></i> QUẢN LÝ MÔN HỌC</a>
+                         <ul class="submenu">
+                            <li class="active"><a href="admin-course-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-course-add.html">Thêm môn học</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="admin-grade.html"><i class="fa-solid fa-graduation-cap"></i> QUẢN LÝ ĐIỂM</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <h2 class="page-title">DANH SÁCH MÔN HỌC</h2>
+            <div class="content-toolbar">
+                 <div class="toolbar-filters">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Tìm theo Mã môn, Tên môn...">
+                    </div>
+                </div>
+                <div class="toolbar-actions">
+                    <a href="admin-course-add.html" class="add-new-btn">
+                        <i class="fa-solid fa-plus"></i> Thêm môn học
+                    </a>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã môn học</th>
+                            <th>Tên môn học</th>
+                            <th>Số tín chỉ</th>
+                            <th>Khoa/Bộ môn</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/admin-course-list.js"></script>
+</body>
+</html>

@@ -1,0 +1,647 @@
+/* style.css */
+/* --- GOOGLE FONTS IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* ========================================================== */
+/* VARIABLES & GLOBAL RESET                                   */
+/* ========================================================== */
+
+:root {
+    --primary-red: #a41e21;
+    --background-color: #f5f5f5;
+    --text-color: #333;
+    --label-color: #888;
+    --card-background: #fff;
+    --border-color: #e0e0e0;
+    --header-height: 60px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* ========================================================== */
+/* MAIN LAYOUT STRUCTURE                                      */
+/* ========================================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-red);
+    color: white;
+    padding-right: 2rem;
+    height: var(--header-height);
+    position: relative;
+    z-index: 100;
+}
+
+.main-container {
+    display: flex;
+}
+
+.sidebar {
+    width: 280px;
+    background-color: var(--card-background);
+    padding: 1rem;
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+main.content {
+    flex-grow: 1;
+    padding: 1.5rem;
+    height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+}
+
+/* ========================================================== */
+/* HEADER COMPONENTS                                          */
+/* ========================================================== */
+
+header .header-left {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.logo-container {
+    background-color: white;
+    width: 280px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 1.5rem;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+header .logo {
+    height: 40px;
+    width: auto;
+}
+
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+
+.notification-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification-icon-container > i {
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: #ff4d4f;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 50%;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+    border: 1px solid var(--primary-red);
+}
+
+/* --- Profile Dropdown --- */
+.profile-dropdown {
+    position: relative;
+    display: block;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #f1f1f1;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-avatar i {
+    color: var(--label-color);
+    font-size: 1.2rem;
+}
+
+.profile-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    background-color: white;
+    min-width: 250px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 101;
+    list-style: none;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.profile-dropdown .dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.profile-dropdown .dropdown-menu ul {
+    list-style: none;
+}
+
+.profile-dropdown .dropdown-menu li a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.profile-dropdown .dropdown-menu li a i {
+    margin-right: 10px;
+    width: 20px;
+    color: var(--label-color);
+}
+
+.profile-dropdown .dropdown-menu li a:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.logout-button {
+    background-color: white;
+    color: var(--primary-red);
+    border: 1px solid var(--primary-red);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-button:hover {
+    background-color: var(--primary-red);
+    color: white;
+}
+
+/* ========================================================== */
+/* SIDEBAR COMPONENTS                                         */
+/* ========================================================== */
+
+.user-profile {
+    text-align: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.user-profile .avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    background-color: #e9ecef;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    color: #adb5bd;
+}
+
+.user-profile .user-name {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.user-profile .user-id,
+.user-profile .user-role {
+    font-size: 0.9rem;
+    color: var(--label-color);
+}
+
+.user-profile p {
+    margin: 0;
+}
+
+.user-profile .user-name {
+    margin-top: 0.25rem;
+}
+
+.user-profile .user-id,
+.user-profile .user-role {
+    margin-top: 0.2rem;
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu li {
+    margin-bottom: 0.25rem;
+}
+
+.menu > ul > li > a {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.menu a {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.menu a i {
+    margin-right: 0.8rem;
+    width: 20px;
+    text-align: center;
+}
+
+.menu .submenu {
+    padding-left: 1rem;
+    margin-top: 0.25rem;
+}
+
+.menu .submenu a {
+    padding: 0.5rem 1rem 0.5rem 2.3rem;
+    font-size: 0.85rem;
+    position: relative;
+}
+
+.menu .submenu li.active a {
+    background-color: #fdecec;
+    color: var(--primary-red);
+    font-weight: 500;
+}
+
+.menu .submenu a::before {
+    content: '';
+    position: absolute;
+    left: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #ccc;
+    border-radius: 50%;
+}
+
+/* ========================================================== */
+/* GENERAL CONTENT COMPONENTS                                 */
+/* ========================================================== */
+
+.page-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.page-title i {
+    background-color: #e9ecef;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-right: 1rem;
+    cursor: pointer;
+}
+
+/* --- Card Layout (For Info Page) --- */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+}
+
+.card h4 {
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.75rem;
+}
+
+.info-grid, .info-grid-full {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item label {
+    font-size: 0.85rem;
+    color: var(--label-color);
+    margin-bottom: 0.25rem;
+}
+
+.info-item span {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.profile-summary-card {
+    text-align: center;
+}
+
+.profile-summary-card .profile-avatar {
+    width: 100px;
+    height: 100px;
+    background-color: #e9ecef;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    color: #adb5bd;
+}
+
+.profile-summary-card h3 {
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.update-button {
+    background-color: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+}
+
+/* ========================================================== */
+/* STYLES FOR SPECIFIC PAGES                                  */
+/* ========================================================== */
+
+/* --- Filters (CTDT & KQHT Page) --- */
+.filters-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    background-color: #f0f2f5;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e0e0e0;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 250px;
+}
+
+.filter-item label {
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 0.25rem;
+}
+
+.filter-item select {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.65em auto;
+    cursor: pointer;
+}
+
+.kqht-filters .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.kqht-filters .view-options {
+    margin-top: 1rem;
+    align-items: center;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1.5rem;
+}
+
+.radio-group label {
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    accent-color: var(--primary-red);
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+/* ========================================================== */
+/* TABLE STYLES (Used across multiple pages)                  */
+/* ========================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: var(--primary-red);
+    color: white;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid #e0e0e0;
+}
+
+tbody tr:nth-of-type(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #f0f2f5;
+}
+
+/* --- Table Row Headers (CTDT) --- */
+.group-header td, .subgroup-header td {
+    font-weight: 500;
+}
+
+.group-header td {
+    background-color: #d4edda;
+    color: #155724;
+    font-size: 1rem;
+}
+
+.subgroup-header td {
+    background-color: #e9ecef;
+    color: #495057;
+    padding-left: 2rem;
+}
+
+/* --- Table Content Styling (KQHT) --- */
+.legend-table-container {
+    margin-bottom: 1.5rem;
+}
+.legend-table-container table { font-size: 0.9rem; }
+.legend-table-container thead th { font-size: 0.85rem; text-align: center; }
+.legend-table-container tbody td:nth-child(1),
+.legend-table-container tbody td:nth-child(3) {
+    font-weight: 700;
+    text-align: center;
+}
+
+.semester-group-header td {
+    background-color: #e9ecef;
+    font-weight: 500;
+    color: var(--text-color);
+    padding: 10px 15px;
+}
+
+.semester-group-header span {
+    margin-right: 2rem;
+}
+
+.result-pass {
+    color: #28a745; /* Green checkmark */
+    font-size: 1.2rem;
+}
+
+.result-detail {
+    cursor: pointer;
+    color: var(--label-color);
+}
+
+/* Center align specific table columns */
+table th:not(:nth-child(2)):not(:nth-child(3)),
+table td:not(:nth-child(2)):not(:nth-child(3)) {
+    text-align: center;
+}
+
+
+
+/* ========================================================== */
+/* STYLES FOR GPA SUMMARY SECTION                             */
+/* ========================================================== */
+
+/* ---- Vùng chứa thông tin GPA tóm tắt ---- */
+.gpa-summary-container {
+    display: grid;
+    /* Dòng quan trọng: Tự động tạo các cột có chiều rộng tối thiểu 200px và co giãn */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; /* Khoảng cách giữa các card */
+    margin-bottom: 2rem;
+}
+
+.gpa-item {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid var(--border-color);
+}
+
+.gpa-item .gpa-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-red);
+    margin-bottom: 0.5rem;
+}
+
+.gpa-item .gpa-label {
+    font-size: 0.9rem;
+    color: #555;
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin cá nhân Giảng viên</title>
+    <link rel="stylesheet" href="../css/infor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="../images/tlu-logo.svg" alt="Thang Long University Logo" class="logo">
+            </div>
+            <h1>TRƯỜNG ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <p>NGUYỄN VĂN AN - GV0123</p>
+                    </div>
+                    <ul>
+                        <li><a href="#"><i class="fa-solid fa-user"></i> Hồ sơ của tôi</a></li>
+                    </ul>
+                    <div class="dropdown-footer">
+                        <button class="logout-button">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <p class="user-name">NGUYỄN VĂN AN</p>
+                <p class="user-id">GV0123</p>
+                <p class="user-role">Giảng viên</p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house-user"></i> TRANG CÁ NHÂN</a>
+                        <ul class="submenu">
+                            <li class="active"><a href="infor-cvht.html">Thông tin cá nhân</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-chalkboard-teacher"></i> QUẢN LÝ GIẢNG DẠY</a>
+                         <ul class="submenu">
+                            <li><a href="ds-lop-ql.html">Danh sách lớp quản lý</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-message"></i> HỎI ĐÁP NHANH</a>
+                        <ul class="submenu">
+                            <li><a href="chat-cvht.html">Chat trực tiếp</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <h2 class="page-title"><i class="fa-solid fa-chevron-left"></i> THÔNG TIN GIẢNG VIÊN</h2>
+
+            <div class="content-grid lecturer-grid">
+                <div class="card profile-summary-card">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3 id="cvht-full-name"></h3>
+                </div>
+                <div class="card contact-info-card">
+                    <h4>Thông tin liên lạc</h4>
+                     <div class="info-grid-full">
+                         <div class="info-item"><label>Dân tộc</label><span>Kinh</span></div>
+                        <div class="info-item"><label>Tôn giáo</label><span>Không</span></div>
+                        <div class="info-item"><label>Di động</label><span id="cvht-mobile-phone"></span></div>
+                        <div class="info-item"><label>Email cơ quan</label><span id="cvht-email-school"></span></div>
+                        <div class="info-item"><label>Địa chỉ</label><span id="cvht-address"></span></div>
+                    </div>
+                </div>
+                
+                <div class="card lecturer-info-card">
+                    <h4>Thông tin giảng viên</h4>
+                    <div class="info-grid">
+                        <div class="info-item"><label>Mã giảng viên</label><span id="cvht-staff-id"></span></div>
+                        <div class="info-item"><label>Họ tên</label><span id="cvht-full-name-2"></span></div>
+                        <div class="info-item"><label>Giới tính</label><span id="cvht-gender"></span></div>
+                        <div class="info-item"><label>Ngày sinh</label><span id="cvht-date-of-birth"></span></div>
+                        <div class="info-item"><label>CMND/CCCD</label><span id="cvht-id-number"></span></div>
+                        <div class="info-item"><label>Trình độ</label><span id="cvht-degree"></span></div>
+                    </div>
+                    <button class="update-button">Cập nhật thông tin cá nhân</button>
+                </div>
+                <div class="card work-info-card">
+                    <h4>Thông tin công tác</h4>
+                     <div class="info-grid-full">
+                         <div class="info-item"><label>Khoa/Bộ môn</label><span id="cvht-department"></span></div>
+                        <div class="info-item"><label>Chức vụ</label><span id="cvht-position"></span></div>
+                        <div class="info-item"><label>Ngày vào trường</label><span id="cvht-join-date"></span></div>
+                        <div class="info-item"><label>Loại hợp đồng</label><span>Hợp đồng không xác định thời hạn</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/gv.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!protectPage('advisor')) {
+                return;
+            }
+        });
+    </script>
+</body>
+</html>

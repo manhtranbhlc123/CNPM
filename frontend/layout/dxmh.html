@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề xuất môn học</title>
+    <link rel="stylesheet" href="../css/kqht.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="../images/tlu-logo.svg" alt="Thang Long University Logo" class="logo">
+            </div>
+            <h1>TRƯỜNG ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <p></p>
+                    </div>
+                    <ul>
+                        <li><a href="infor.html"><i class="fa-solid fa-user"></i> Hồ sơ của tôi</a></li>
+                    </ul>
+                    <div class="dropdown-footer">
+                        <button class="logout-button">Đăng xuất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <p class="user-name"></p>
+                <p class="user-id"></p>
+                <p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house-user"></i> TRANG CÁ NHÂN</a>
+                        <ul class="submenu">
+                            <li><a href="infor.html">Thông tin cá nhân</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-search"></i> TRA CỨU THÔNG TIN</a>
+                         <ul class="submenu">
+                            <li><a href="ctdt.html">Chương trình đào tạo</a></li>
+                            <li><a href="kqht.html">Kết quả học tập</a></li>
+                            <li class="active"><a href="dxmh.html">Đề xuất môn học</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-message"></i> HỎI ĐÁP NHANH</a>
+                        <ul class="submenu">
+                            <li><a href="cauhoiSV.html">Tra cứu câu hỏi thường gặp</a></li>
+                            <li><a href="chat-sv.html">Chat trực tiếp</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <h2 class="page-title"><i class="fa-solid fa-chevron-left"></i> ĐỀ XUẤT MÔN HỌC CHO HỌC KỲ TỚI</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã môn học</th>
+                            <th>Tên môn học</th>
+                            <th>Số TC</th>
+                            <th>Môn tiên quyết</th>
+                            <th>Lý do đề xuất</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+             <div class="notes-container" style="margin-top: 2rem;">
+                <h4>Ghi chú:</h4>
+                <ul>
+                    <li>Danh sách này được đề xuất dựa trên các môn học bạn đã hoàn thành và lộ trình đào tạo của ngành.</li>
+                    <li>Đây là danh sách tham khảo, bạn có thể lựa chọn đăng ký các môn học khác phù hợp với kế hoạch cá nhân.</li>
+                    <li>Hãy kiểm tra lịch học dự kiến và các điều kiện khác trước khi đăng ký.</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/dxmh.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!protectPage('student')) {
+                return;
+            }
+            const profileToggle = document.querySelector('.user-avatar');
+            const dropdownMenu = document.querySelector('.profile-dropdown .dropdown-menu');
+
+            profileToggle.addEventListener('click', function(event) {
+                event.stopPropagation();
+                dropdownMenu.classList.toggle('show');
+            });
+
+            window.addEventListener('click', function() {
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+            
+            const logoutButton = document.querySelector('.logout-button');
+            if (logoutButton) {
+                logoutButton.addEventListener('click', function() {
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

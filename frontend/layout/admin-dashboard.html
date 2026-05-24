@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển Admin</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="../images/tlu-logo.svg">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <div class="logo-container"><img src="../images/tlu-logo.svg" alt="Logo" class="logo"></div>
+            <h1>ĐẠI HỌC THĂNG LONG</h1>
+        </div>
+        <div class="header-right">
+            <div class="profile-dropdown">
+                <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header"><p></p></div>
+                    <div class="dropdown-footer"><button class="logout-button">Đăng xuất</button></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar-placeholder"><i class="fa-solid fa-user-shield"></i></div>
+                <p class="user-name"></p><p class="user-id"></p><p class="user-role"></p>
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li class="active"><a href="admin-dashboard.html"><i class="fa-solid fa-gauge"></i> BẢNG ĐIỀU KHIỂN</a></li>
+                    <li><a href="#"><i class="fa-solid fa-users-gear"></i> QUẢN LÝ NGƯỜI DÙNG</a>
+                        <ul class="submenu">
+                            <li><a href="admin-user-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-user-add.html">Thêm người dùng</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#"><i class="fa-solid fa-book-open"></i> QUẢN LÝ MÔN HỌC</a>
+                         <ul class="submenu">
+                            <li><a href="admin-course-list.html">Xem danh sách</a></li>
+                            <li><a href="admin-course-add.html">Thêm môn học</a></li>
+                         </ul>
+                    </li>
+                    <li><a href="admin-grade.html"><i class="fa-solid fa-graduation-cap"></i> QUẢN LÝ ĐIỂM</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <h2 class="page-title">BẢNG ĐIỀU KHIỂN</h2>
+            <div class="stats-container">
+                <div class="stats-card">
+                    <div class="icon"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div class="info"><span class="value" id="total-students">--</span><span class="label">Tổng số Sinh viên</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="info"><span class="value" id="total-advisors">--</span><span class="label">Tổng số Giảng viên</span></div>
+                </div>
+                <div class="stats-card">
+                    <div class="icon"><i class="fa-solid fa-book"></i></div>
+                    <div class="info"><span class="value" id="total-courses">--</span><span class="label">Tổng số Môn học</span></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="dashboard-panel">
+                    <div class="dashboard-panel-header">
+                        <h3>Thao tác nhanh</h3>
+                        <span class="dashboard-panel-subtitle">Đi tới chức năng thường dùng</span>
+                    </div>
+                    <div class="quick-actions">
+                        <a class="quick-action" href="admin-user-add.html">
+                            <span class="qa-icon"><i class="fa-solid fa-user-plus"></i></span>
+                            <span class="qa-text">
+                                <span class="qa-title">Thêm người dùng</span>
+                                <span class="qa-desc">Tạo tài khoản sinh viên / giảng viên</span>
+                            </span>
+                        </a>
+                        <a class="quick-action" href="admin-course-add.html">
+                            <span class="qa-icon"><i class="fa-solid fa-circle-plus"></i></span>
+                            <span class="qa-text">
+                                <span class="qa-title">Thêm môn học</span>
+                                <span class="qa-desc">Tạo mới môn học trong hệ thống</span>
+                            </span>
+                        </a>
+                        <a class="quick-action" href="admin-grade.html">
+                            <span class="qa-icon"><i class="fa-solid fa-file-export"></i></span>
+                            <span class="qa-text">
+                                <span class="qa-title">Xuất điểm</span>
+                                <span class="qa-desc">Tải file điểm theo mã sinh viên</span>
+                            </span>
+                        </a>
+                        <a class="quick-action" href="admin-user-list.html">
+                            <span class="qa-icon"><i class="fa-solid fa-users"></i></span>
+                            <span class="qa-text">
+                                <span class="qa-title">Danh sách người dùng</span>
+                                <span class="qa-desc">Tìm kiếm / chỉnh sửa thông tin</span>
+                            </span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="dashboard-panel">
+                    <div class="dashboard-panel-header">
+                        <h3>Hoạt động gần đây</h3>
+                        <span class="dashboard-panel-subtitle">Tóm tắt cập nhật</span>
+                    </div>
+
+                    <div class="dashboard-mini-chart" id="daily-users-card">
+                        <div class="mini-chart-header">
+                            <div class="mini-chart-title">Người dùng mới (7 ngày)</div>
+                            <div class="mini-chart-value" id="daily-users-total">--</div>
+                        </div>
+                        <div class="mini-chart-bars" id="daily-users-bars"></div>
+                        <div class="mini-chart-labels" id="daily-users-labels"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth-check.js"></script>
+    <script src="../js/page-guard.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>
